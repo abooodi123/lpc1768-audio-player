@@ -1,0 +1,7 @@
+*.o
+*.elf
+*.map
+*.bin
+*.pcm
+audio_data.h
+__pycache__/
