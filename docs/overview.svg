@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="An audio clip is stored in flash and leaves through the DAC or over USB serial" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"><title>An audio clip is stored in flash and leaves through the DAC or over USB serial</title><rect x=".5" y=".5" width="859" height="299" rx="10" fill="#fff" stroke="#d1d9e0"/>
+<rect x="25" y="115" width="140" height="70" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
+<text x="95.0" y="145.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">Audio clip</text>
+<text x="95.0" y="165.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">16-bit, 44.1 kHz</text>
+<rect x="235" y="115" width="150" height="70" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
+<text x="310.0" y="145.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">Flash</text>
+<text x="310.0" y="165.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">const C array</text>
+<polyline points="165.0,150.0 228.0,150.0" fill="none" stroke="#8c959f" stroke-width="2"/><polygon points="235.0,150.0 226.8,153.7 226.8,146.3" fill="#8c959f"/>
+<text x="200" y="140" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">convert</text>
+<rect x="455" y="40" width="165" height="70" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="537.5" y="70.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">Timer 2 interrupt</text>
+<text x="537.5" y="90.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">one sample each time</text>
+<rect x="690" y="40" width="145" height="70" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="762.5" y="70.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">10-bit DAC</text>
+<text x="762.5" y="90.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">p18 to a speaker</text>
+<rect x="455" y="190" width="165" height="70" rx="8" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.5"/>
+<text x="537.5" y="220.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">USB serial</text>
+<text x="537.5" y="240.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">921,600 baud</text>
+<rect x="690" y="190" width="145" height="70" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
+<text x="762.5" y="220.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">PC</text>
+<text x="762.5" y="240.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">checks and plays it</text>
+<polyline points="385.0,135.0 420.0,135.0 420.0,75.0 448.0,75.0" fill="none" stroke="#8c959f" stroke-width="2"/><polygon points="455.0,75.0 446.8,78.7 446.8,71.3" fill="#8c959f"/>
+<polyline points="385.0,165.0 420.0,165.0 420.0,225.0 448.0,225.0" fill="none" stroke="#8c959f" stroke-width="2"/><polygon points="455.0,225.0 446.8,228.7 446.8,221.3" fill="#8c959f"/>
+<polyline points="620.0,75.0 683.0,75.0" fill="none" stroke="#8c959f" stroke-width="2"/><polygon points="690.0,75.0 681.8,78.7 681.8,71.3" fill="#8c959f"/>
+<polyline points="620.0,225.0 683.0,225.0" fill="none" stroke="#8c959f" stroke-width="2"/><polygon points="690.0,225.0 681.8,228.7 681.8,221.3" fill="#8c959f"/>
+<text x="537" y="28" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace">dac-player (bare metal)</text>
+<text x="537" y="282" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace">uart-streamer (Mbed OS)</text>
+</svg>

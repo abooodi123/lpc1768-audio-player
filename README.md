@@ -1,25 +1,34 @@
 # LPC1768 Audio Player
 
-Stores an audio clip in the flash of an NXP LPC1768 (Arm Cortex-M3, mbed LPC1768 board) and gets it out in real time in two ways:
+Plays 44.1 kHz audio from the flash of an NXP LPC1768 microcontroller (Arm Cortex-M3), with no audio chip and no SD card. The same clip can also be streamed to a PC in real time.
 
-- **[`dac-player`](dac-player)** plays the clip through the on-chip DAC. It is bare-metal C with direct register access and no SDK.
+**Built with:** C, C++, Mbed OS, Python, GNU Arm toolchain, mbed LPC1768 board
+
+![The clip is stored in flash and leaves through the DAC or over USB serial](docs/overview.svg)
+
+- **[`dac-player`](dac-player)** plays the clip through the on-chip DAC. It is bare-metal C that sets up the timer and DAC through their registers.
 - **[`uart-streamer`](uart-streamer)** sends the clip to a PC over USB serial. It uses Mbed OS.
 
 ## How it works
 
-**Storage.** Three seconds of 16-bit, 44.1 kHz mono audio is about 260 KB, far more than the chip's 32 KB of RAM. `pcm_to_header.py` turns the raw audio into a `const` C array, which the linker places in the 512 KB flash.
+### Storage
 
-**Playback.** Timer2 interrupts once per sample. The handler converts the signed 16-bit sample to the DAC's unsigned 10-bit range and writes it to the DAC register. The CPU runs at its 4 MHz reset clock, and a 91-cycle timer period gives 43.96 kHz, 0.3% below the target rate.
+Three seconds of 16-bit, 44.1 kHz mono audio is about 260 KB, far more than the chip's 32 KB of main RAM. `pcm_to_header.py` turns the raw audio into a `const` C array, which the linker places in the 512 KB flash.
 
-**Streaming.** Real-time playback needs 88,200 bytes per second. A serial link sends 10 bits per byte, so 115,200 baud is about eight times too slow. At 921,600 baud the link carries 92,160 bytes per second, just enough to keep up. Each pass starts with a `START` marker so the receiver knows where the audio begins.
+### Playback
 
-## Repository layout
+Timer2 interrupts once per sample. The handler converts the signed 16-bit sample to the DAC's unsigned 10-bit range and writes it to the DAC register. The CPU runs at its 4 MHz reset clock, and a 91-cycle timer period gives 43.96 kHz, 0.3% below the target rate.
 
-```
-dac-player/      Bare-metal firmware: main.c, startup code, linker script, Makefile
-uart-streamer/   Mbed OS firmware
-tools/           Python scripts to prepare, receive and play clips
-```
+### Streaming
+
+Real-time audio needs 88,200 bytes per second, and a serial link spends 10 bits on every byte:
+
+| Baud rate | Bytes per second | Fast enough? |
+|---:|---:|---|
+| 115,200 | 11,520 | No, about 8 times too slow |
+| 921,600 | 92,160 | Yes, with 4% to spare |
+
+Each pass starts with a `START` marker so the receiver knows where the audio begins.
 
 ## Build and run
 
@@ -53,3 +62,15 @@ pip install -r requirements.txt
 python tools/receive.py COM14 clip.pcm received.pcm
 python tools/play.py received.pcm
 ```
+
+## Repository layout
+
+```
+dac-player/      Bare-metal firmware: main.c, startup code, linker script, Makefile
+uart-streamer/   Mbed OS firmware
+tools/           Python scripts to prepare, receive and play clips
+```
+
+## Related
+
+[lpc1768-sine-synthesizer](https://github.com/abooodi123/lpc1768-sine-synthesizer) uses the same timer and DAC technique to generate a tunable sine wave.
